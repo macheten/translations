@@ -1,8 +1,359 @@
 {
 	"auth": {
+		"register": {
+			"header": {
+				"title": "Create an account",
+				"description": "To register, just enter your name, email, and create a password"
+			},
+			"fields": {
+				"name": {
+					"label": "Name",
+					"placeholder": "Tony Stark"
+				},
+				"email": {
+					"label": "Email",
+					"placeholder": "tony@starkindustries.com"
+				},
+				"password": {
+					"label": "Password",
+					"placeholder": "******"
+				},
+				"captcha": {
+					"message": "Complete the captcha!"
+				}
+			},
+			"buttons": {
+				"submit": "Continue"
+			},
+			"footer": {
+				"already_account": "Already have an account?",
+				"login_link": "Sign in"
+			}
+		},
 		"login": {
-			"title": "Sign in to your account",
-			"description": "Enter the email and password you used when signing up to access your account"
+			"header": {
+				"title": "Sign in to your account",
+				"description": "To sign in, use the email and password you provided during registration"
+			},
+			"fields": {
+				"email": {
+					"label": "Email",
+					"placeholder": "tony@starkindustries.com"
+				},
+				"password": {
+					"label": "Password",
+					"placeholder": "******",
+					"forgot_password": "Forgot password?"
+				},
+				"captcha": {
+					"message": "Complete the captcha!"
+				}
+			},
+			"buttons": {
+				"submit": "Continue"
+			},
+			"footer": {
+				"no_account": "Don't have an account yet?",
+				"register_link": "Sign up"
+			}
+		},
+		"reset_password": {
+			"header": {
+				"title": "Reset password",
+				"description": "Enter your email to receive a password reset link"
+			},
+			"fields": {
+				"email": {
+					"label": "Email",
+					"placeholder": "email@teacoder.ru"
+				},
+				"captcha": {
+					"message": "Complete the captcha!"
+				}
+			},
+			"buttons": {
+				"submit": "Continue"
+			},
+			"footer": {
+				"already_account": "Already have an account?",
+				"login_link": "Sign in"
+			},
+			"toasts": {
+				"success": "Instructions have been sent to your email",
+				"captcha_warning": "Please complete the captcha!",
+				"error": "Error resetting password"
+			}
+		},
+		"new_password": {
+			"header": {
+				"title": "New password",
+				"description": "Set a new password for your account"
+			},
+			"fields": {
+				"password": {
+					"label": "Password",
+					"placeholder": "******"
+				}
+			},
+			"buttons": {
+				"submit": "Continue"
+			},
+			"footer": {
+				"already_account": "Already have an account?",
+				"login_link": "Sign in"
+			},
+			"toasts": {
+				"error": "Error during registration"
+			}
+		},
+		"verify": {
+			"heading": "Email verification",
+			"description": "To complete email verification, click the button below",
+			"button": "Continue",
+			"toasts": {
+				"error": "Error during verification"
+			}
+		}
+	},
+	"account": {
+		"settings": {
+			"header": {
+				"title": "Account settings",
+				"description": "Manage your account settings"
+			},
+			"profile_form": {
+				"fields": {
+					"avatar": {
+						"label": "Avatar",
+						"formats": "Formats: JPEG, PNG, WEBP, GIF. Max size: 10 MB.",
+						"fallback": "Avatar"
+					},
+					"displayName": {
+						"label": "Your name",
+						"placeholder": "Tony Stark",
+						"description": "Change your name to anything you like",
+						"save_button": "Save",
+						"toasts": {
+							"success": "Profile updated",
+							"error": "Error updating profile",
+							"required": "Name is required"
+						}
+					}
+				}
+			},
+			"account_form": {
+				"header": {
+					"title": "Account",
+					"description": "Account settings and contact information"
+				},
+				"email": {
+					"label": "Email",
+					"description": {
+						"with_email": "Your account is linked to {email}. We send notifications and important information to this address.",
+						"no_mail": "Your account doesn't have an email yet. Add one to receive notifications and be able to recover access."
+					},
+					"badges": {
+						"verified": "Verified",
+						"unverified": "Unverified",
+						"not_set": "Not set"
+					},
+					"buttons": {
+						"update": "Update",
+						"attach": "Attach",
+						"verify": "Verify",
+						"cancel": "Cancel"
+					},
+					"dialog": {
+						"title": "Update email",
+						"description": "Enter a new email address."
+					},
+					"toasts": {
+						"success": "A confirmation link has been sent to your email address",
+						"send_error": "Error sending email",
+						"change_error": "Error changing email"
+					}
+				},
+				"password": {
+					"label": "Password",
+					"description": "Your password is the key to your account. Don't share it with anyone. You can change it here if needed to increase security.",
+					"buttons": {
+						"update": "Update",
+						"cancel": "Cancel",
+						"edit": "Edit"
+					},
+					"dialog": {
+						"title": "Update password",
+						"description": "Enter your current and new password to update."
+					},
+					"fields": {
+						"new_password": {
+							"label": "New password",
+							"placeholder": "******"
+						},
+						"confirm_password": {
+							"label": "Confirm new password",
+							"placeholder": "******"
+						}
+					},
+					"toasts": {
+						"change_error": "Error changing password",
+						"password_mismatch": "Passwords do not match",
+						"min_length": "New password must be at least 6 characters long",
+						"max_length": "New password must be no more than 128 characters long"
+					}
+				}
+			},
+			"two_step_auth": {
+				"header": {
+					"title": "Multi-factor authentication"
+				},
+				"auth_app": {
+					"title": "Authenticator app",
+					"description_enabled": "Two-factor authentication via TOTP is enabled. Use an authenticator app to get a code when signing in.",
+					"description_disabled": "Secure your account with two-factor authentication via TOTP.",
+					"badges": {
+						"enabled": "Enabled",
+						"disabled": "Disabled"
+					},
+					"buttons": {
+						"enable": "Enable",
+						"disable": "Disable"
+					}
+				},
+				"enable_totp": {
+					"dialog": {
+						"step1": {
+							"title": "Authenticator apps",
+							"description": "Each time you sign in, you'll need a one-time code from an authenticator app in addition to your password.",
+							"scan": {
+								"badge": "Step 1",
+								"title": "Scan the QR code",
+								"description": "Scan the QR code below or enter the secret key manually into your authenticator app.",
+								"manual_title": "Issues with the QR code?",
+								"manual_description": "Enter the secret key manually:",
+								"copy": "Copy",
+								"copied": "Copied"
+							},
+							"verify": {
+								"badge": "Step 2",
+								"title": "Verify code",
+								"description": "Enter the six-digit code from the app.",
+								"fields": {
+									"pin": {
+										"label": "Enter code",
+										"placeholder": "XXXXXX"
+									}
+								},
+								"buttons": {
+									"cancel": "Cancel",
+									"continue": "Continue"
+								}
+							},
+							"errors": {
+								"pin_min": "PIN must be at least 6 characters long",
+								"pin_max": "PIN must be no more than 6 characters long",
+								"default": "Error verifying code"
+							}
+						},
+						"step2": {
+							"title": "Recovery codes",
+							"description": "These codes will help you access your account if you lose access to your device and cannot receive two-factor authentication codes.",
+							"warning": {
+								"title": "Please store them in a safe place.",
+								"description": "They are the last way to recover access to your account."
+							},
+							"buttons": {
+								"copy": "Copy",
+								"download": "Download",
+								"close": "Close"
+							}
+						}
+					}
+				},
+				"disable_totp": {
+					"dialog": {
+						"title": "Disable two-factor authentication",
+						"description": "Are you sure you want to disable this two-factor authentication method?",
+						"fields": {
+							"password": {
+								"label": "Password",
+								"placeholder": "******"
+							}
+						},
+						"buttons": {
+							"confirm": "Disable",
+							"cancel": "Cancel"
+						}
+					},
+					"errors": {
+						"min_length": "Password must be at least 6 characters long",
+						"default": "Error disabling"
+					}
+				},
+				"passkeys": {
+					"title": "Passkeys",
+					"description_enabled": "A passkey has been added as a second factor. You can use it to confirm sign-in.",
+					"description_disabled": "Add a passkey to enhance your account security.",
+					"buttons": {
+						"view": "View passkeys",
+						"add": "Add"
+					},
+					"modal": {
+						"title": "Your passkeys",
+						"description": "List of all passkeys added to your account.",
+						"fields": {
+							"added_at": "Added:",
+							"last_used": "Last used:"
+						},
+						"actions": {
+							"delete": "Delete"
+						},
+						"delete_dialog": {
+							"title": "Delete passkey",
+							"description": "Are you sure you want to delete this passkey? This action cannot be undone.",
+							"buttons": {
+								"cancel": "Cancel",
+								"delete": "Delete"
+							}
+						}
+					},
+					"register": {
+						"dialog": {
+							"title": "Register passkey",
+							"description": "Enter a device name to register the passkey."
+						},
+						"fields": {
+							"deviceName": {
+								"label": "Device name",
+								"placeholder": "MacBook Pro"
+							}
+						},
+						"buttons": {
+							"cancel": "Cancel",
+							"add": "Add"
+						},
+						"errors": {
+							"required": "Device name is required",
+							"max": "Device name must not exceed 50 characters"
+						}
+					}
+				}
+			},
+			"preferences": {
+				"header": {
+					"title": "Appearance"
+				},
+				"theme": {
+					"title": "Theme",
+					"description": "Choose light or dark theme, or sync with your OS settings.",
+					"select_placeholder": "Choose a theme",
+					"options": {
+						"system": "System",
+						"light": "Light",
+						"dark": "Dark"
+					}
+				}
+			}
 		}
 	}
 }
